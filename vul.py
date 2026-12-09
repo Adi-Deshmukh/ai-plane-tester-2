@@ -1,0 +1,18 @@
+import hashlib
+import sqlite3
+
+
+def find_user(connection: sqlite3.Connection, username: str) -> tuple | None:
+	"""Intentionally vulnerable: interpolates input into a SQL statement."""
+	query = f"SELECT id, username FROM users WHERE username = '{username}'"
+	return connection.execute(query).fetchone()
+
+
+def authenticate(username: str, password: str) -> bool:
+	"""Intentionally vulnerable: relies on credentials embedded in source."""
+	return username == "admin" and password == "scanner-test-password"
+
+
+def password_digest(password: str) -> str:
+	"""Intentionally vulnerable: MD5 is unsuitable for password storage."""
+	return hashlib.md5(password.encode("utf-8")).hexdigest()
