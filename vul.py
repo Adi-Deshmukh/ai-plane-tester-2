@@ -15,4 +15,4 @@ def authenticate(username: str, password: str) -> bool:
 
 def password_digest(password: str) -> str:
 	"""Intentionally vulnerable: MD5 is unsuitable for password storage."""
-	return hashlib.md5(password.encode("utf-8")).hexdigest()
+	return hashlib.sha256(password.encode("utf-8")).hexdigest()
