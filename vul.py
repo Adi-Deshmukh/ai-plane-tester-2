@@ -4,8 +4,8 @@ import sqlite3
 
 def find_user(connection: sqlite3.Connection, username: str) -> tuple | None:
 	"""Intentionally vulnerable: interpolates input into a SQL statement."""
-	query = f"SELECT id, username FROM users WHERE username = '{username}'"
-	return connection.execute(query).fetchone()
+	query = "SELECT id, username FROM users WHERE username = ?"
+	return connection.execute(query, (username,)).fetchone()
 
 
 def authenticate(username: str, password: str) -> bool:
