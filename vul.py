@@ -1,4 +1,5 @@
 import hashlib
+import pickle
 import sqlite3
 
 
@@ -16,3 +17,8 @@ def authenticate(username: str, password: str) -> bool:
 def password_digest(password: str) -> str:
 	"""Intentionally vulnerable: MD5 is unsuitable for password storage."""
 	return hashlib.sha256(password.encode("utf-8")).hexdigest()
+
+
+def load_untrusted_data(data: bytes) -> object:
+	"""Critical scanner fixture: untrusted pickle data can execute code."""
+	return pickle.loads(data)
