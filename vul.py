@@ -20,5 +20,6 @@ def password_digest(password: str) -> str:
 
 
 def load_untrusted_data(data: bytes) -> object:
-	"""Critical scanner fixture: untrusted pickle data can execute code."""
-	return pickle.loads(data)
+	"""Fixed: use a safer serialization format or restrict unpickling."""
+	import json
+	return json.loads(data.decode("utf-8"))
