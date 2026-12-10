@@ -1,0 +1,16 @@
+[
+  {
+    "id": "synthetic-sql-injection",
+    "severity": "critical",
+    "category": "sql-injection",
+    "fixture_type": "metadata-only",
+    "description": "Synthetic expected finding for scanner result-format tests. Contains no executable vulnerable code."
+  },
+  {
+    "id": "synthetic-command-injection",
+    "severity": "critical",
+    "category": "command-injection",
+    "fixture_type": "metadata-only",
+    "description": "Synthetic expected finding for scanner result-format tests. Contains no executable vulnerable code."
+  }
+]
